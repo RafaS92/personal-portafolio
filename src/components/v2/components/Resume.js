@@ -23,7 +23,7 @@ const resources = [
     title: "resume",
     description: "resumeDescription",
     href:
-      "https://drive.google.com/file/d/1t2uAsZn_BKQUT-NSTUqfg9EjIREQNH-S/view?usp=sharing",
+      "https://drive.google.com/file/d/1ldcWZVCVRY0mLNgWdTxFJ2i37hqNE7IB/view?usp=sharing",
     icon: "far fa-file-alt",
   },
 ];
