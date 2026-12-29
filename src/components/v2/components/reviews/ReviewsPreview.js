@@ -37,7 +37,10 @@ function ReviewsContent({ language, token }) {
         <InvitationIntro />
         {inviteStatus === 204
           ? <RecommendationForm formLanguage={language} token={token} onInvitationUnavailable={setInviteStatus} />
-          : <p role="status">{formatMessage({ id: 'recommendations.' + (invitationMessages[inviteStatus] || 'inviteUnavailable') })}</p>}
+          : <p role="status" className="invitation-status">
+              {inviteStatus === 0 && <span className="review-spinner" aria-hidden="true" />}
+              {formatMessage({ id: 'recommendations.' + (invitationMessages[inviteStatus] || 'inviteUnavailable') })}
+            </p>}
       </main>
     </div>
   );

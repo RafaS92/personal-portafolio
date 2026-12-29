@@ -104,7 +104,7 @@ export function AvatarPicker({
       {selected?.kind === 'photo' && <input type="hidden" name="avatarImage" value={selected.value} />}
       <div className="avatar-actions">
         {(working || selected) && <div className="selected-portrait">
-            {working ? <div className="avatar-loading" aria-hidden="true"><span /></div> : selected && <img className="portrait" src={selected.kind === 'gallery' ? portraitUrl(selected.value) : selected.value} alt={formatMessage({ id: 'recommendations.avatar.selected' })} width="77" height="77" />}
+            {working ? <div className="avatar-loading" aria-hidden="true"><span className="review-spinner" /></div> : selected && <img className="portrait" src={selected.kind === 'gallery' ? portraitUrl(selected.value) : selected.value} alt={formatMessage({ id: 'recommendations.avatar.selected' })} width="77" height="77" />}
           </div>}
         <div className="avatar-controls">
           <button ref={chooseButton} type="button" aria-expanded={gallery} onClick={() => setGallery(!gallery)}>{translate('recommendations.avatar.choose')}</button>

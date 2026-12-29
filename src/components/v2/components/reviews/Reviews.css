@@ -349,7 +349,16 @@
   background: var(--review-input);
 }
 
-.reviews-content .avatar-loading span {
+.reviews-content .invitation-status {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.reviews-content .review-spinner {
+  flex-shrink: 0;
   width: 1.75rem;
   height: 1.75rem;
   border: 3px solid var(--line);
@@ -363,7 +372,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reviews-content .avatar-loading span { animation: none; }
+  .reviews-content .review-spinner { animation: none; }
 }
 
 .reviews-content .avatar-status {
