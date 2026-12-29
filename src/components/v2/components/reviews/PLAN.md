@@ -20,20 +20,18 @@ Keep the page, form, validation hook, avatar picker, EN/ES copy, portraits, subm
 
 Preserve the source form's required display name, relationship, one-word description, and recommendation. Keep title, project or company, and avatar optional. Carry over keyboard interaction, inline errors, duplicate-submit prevention, retry handling, and focus on the confirmation heading. Scope the source stylesheet under the reviews content wrapper, especially its root variables and global heading, fieldset, and input rules. Use the portfolio theme for both color modes.
 
-## 4. Exercise submissions locally
+## 4. Store submissions in DynamoDB
 
-Reuse the demo save behavior behind a reviews-local adapter. Validate before writing a browser-only pending entry with the source payload fields. Show a localized confirmation that identifies a local save and allow retry if storage fails. Support a selected gallery portrait ID or an empty avatar.
-
-The source photo picker resizes the upload locally, then posts it to `/api/avatar` for generation. Enable that action when a compatible service is configured. In the frontend-only preview, explain its availability beside the picker and keep the gallery usable. Preserve the generated-thumbnail payload shape for the hosted integration.
+The form posts validated submissions to the standalone reviews server. The server stores the original and optional gallery portrait ID or generated thumbnail in the AWS `Reviews` table, then translates the text. Each review starts pending. The form keeps the same request ID when retrying a failed request.
 
 ## 5. Verify the boundary before merging
 
-- Open and refresh `/reviews` locally. Complete the form in English and Spanish, switch languages mid-draft, exercise required-field errors, and submit with and without a portrait. Verify one pending browser entry per successful submission.
+- Open and refresh `/reviews` locally. Complete the form in English and Spanish, switch languages mid-draft, exercise required-field errors, and submit with and without a portrait. Verify one pending DynamoDB item per successful submission.
 - Check desktop and mobile layouts in both themes. Follow the navbar logo and section buttons back to their intended destinations. Confirm the existing home and AI routes still render.
-- Run the portfolio tests and `npm run build`. Serve the production build with SPA fallback and visit `/reviews`, `/reviews/`, and a guessed invitation URL in a fresh browser. Confirm the form never appears, including after refresh, and that the build excludes the demo submission code.
+- Run the portfolio tests and `npm run build`. Serve the production build with SPA fallback and visit `/reviews`, `/reviews/`, and a guessed invitation URL in a fresh browser. Confirm the form never appears, including after refresh, and that the build excludes the development form.
 
 ## Hosted handoff
 
 Later, reserve `/reviews/invite/:token` for issued URLs. The browser should render the form only after the API confirms the invitation is available. Opening or refreshing a link leaves it usable. Submission must validate again on the server and atomically create one pending recommendation and consume its invitation in DynamoDB. Retain the source client's idempotency key across retries. Handle missing, used, and temporarily unavailable invitations separately.
 
-Direct database approval, serving generated avatars only for approved entries, and the paginated newest-first `GET /api/v1/recommendations` feed belong to the hosted phase. The browser will call the API through API Gateway and Lambda. Database access and AWS credentials stay on the server.
+Direct database approval, serving generated avatars only for approved entries, and the paginated newest-first `GET /api/v1/recommendations` feed belong to the hosted phase. The browser calls the standalone reviews server. Database access and AWS credentials stay on the server.

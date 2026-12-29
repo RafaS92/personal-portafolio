@@ -8,6 +8,31 @@ Run `npm run reviews:server` (Node 22.13+) alongside `npm start` and open
 `.env`. Only this service needs to be running alongside the frontend for
 photo generation.
 
+## AWS review submissions
+
+The standalone reviews server uses the AWS `Reviews` table in `us-east-1`
+with a String partition key named `reviewId`. For local development, set
+`AWS_PROFILE=reviews-local-dev` and `AWS_REGION=us-east-1` in `.env`. Sign
+in with the IAM user and start the server:
+
+```sh
+aws login --profile reviews-local-dev --region us-east-1
+npm run reviews:server
+```
+
+Submit from `/reviews`, copy the `reviewId` from the Network response for
+`POST /api/submissions`, and look up that key in the DynamoDB console under **Reviews → Explore table items**.
+
+Submit saves the original, then calls OpenAI using the server-side
+`TRANSLATION_MODEL` (default `gpt-4.1-mini`). The receipt includes
+`translationStatus`. Inspect the record for `original`, `sourceLanguage`,
+`content.en`, and `content.es`. Approval stays pending. If translation fails,
+the submission is still accepted. Retry using the same review ID:
+
+```sh
+node --env-file=.env reviews-server/retry-translation.mjs <reviewId>
+```
+
 ## Available Scripts
 
 In the project directory, you can run:

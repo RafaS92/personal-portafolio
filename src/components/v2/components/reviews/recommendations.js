@@ -23,33 +23,11 @@ export function recommendationInput(data, includeAvatar, formLanguage) {
   }
   return entry;
 }
-export async function sendDemoRecommendation(input) {
+export async function submitRecommendation(input, requestId) {
   const response = await fetch('http://127.0.0.1:3002/api/submissions', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'Idempotency-Key': requestId },
     body: JSON.stringify(input),
   });
   if (!response.ok) throw new Error('Review submission failed');
-}
-
-export function saveDemoRecommendation(input) {
-  const id = crypto.randomUUID();
-  const entry = {
-    ...input,
-    id,
-    invitationId: 'demo',
-    status: 'pending',
-    createdAt: new Date().toISOString()
-  };
-  localStorage.setItem(`recommendation-app.submission.${id}`, JSON.stringify(entry));
-}
-export function submitInvitation(token, requestId, input) {
-  return fetch('/api/invitations/' + token, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Idempotency-Key': requestId
-    },
-    body: JSON.stringify(input)
-  });
 }

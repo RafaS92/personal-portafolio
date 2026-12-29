@@ -1,15 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { recommendationInput, sendDemoRecommendation, saveDemoRecommendation, submitInvitation } from './recommendations';
+import { recommendationInput, submitRecommendation } from './recommendations';
 import { useRecommendationValidation } from './useRecommendationValidation';
 import { AvatarPicker } from './AvatarPicker';
 import translate from '../../i18n/translate';
 import { useIntl } from 'react-intl';
-export function RecommendationForm({
-  token, formLanguage
-}) {
+export function RecommendationForm({ formLanguage }) {
   const { formatMessage } = useIntl();
   const [submitted, setSubmitted] = useState(false);
-  const [saveError, setSaveError] = useState(null);
+  const [sendFailed, setSendFailed] = useState(false);
   const [sending, setSending] = useState(false);
   const [requestId] = useState(() => Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join(''));
   const [avatarWorking, setAvatarWorking] = useState(false);
@@ -40,37 +38,21 @@ export function RecommendationForm({
     }
     saved.current = true;
     setSending(true);
-    setSaveError(null);
+    setSendFailed(false);
     try {
       const input = recommendationInput(new FormData(form), !skipAvatar, formLanguage);
-      if (token) {
-        const response = await submitInvitation(token, requestId, input);
-        if (response.status === 410) {
-          setSaveError('usedInvite');
-          return;
-        }
-        if (response.status !== 201 && response.status !== 204) throw new Error('Submission failed');
-      } else {
-        await sendDemoRecommendation(input);
-        try {
-          saveDemoRecommendation(input);
-        } catch {
-          saved.current = false;
-          setSaveError('saveError');
-          return;
-        }
-      }
+      await submitRecommendation(input, requestId);
       setSubmitted(true);
     } catch {
       saved.current = false;
-      setSaveError('sendError');
+      setSendFailed(true);
     } finally {
       setSending(false);
     }
   }
   if (submitted) return <section className="recommendation-form submission-confirmation">
       <h2 ref={confirmation} tabIndex={-1}>{translate('recommendations.thanks')}</h2>
-      <p>{token ? translate('recommendations.received') : translate('recommendations.savedLocally')}</p>
+      <p>{translate('recommendations.received')}</p>
     </section>;
   return <form className="recommendation-form" onSubmit={submit} noValidate>
       <fieldset>
@@ -118,11 +100,11 @@ export function RecommendationForm({
         {showChoice && avatarWorking ? <div className="submission-choice" role="group" aria-label={formatMessage({ id: 'recommendations.avatar.working' })}>
             <p>{translate('recommendations.pendingAvatar')}</p>
             <button type="button" onClick={() => setShowChoice(false)}>{translate('recommendations.wait')}</button>
-            <button disabled={sending || saveError === 'usedInvite'} type="submit" value="without-avatar">{translate('recommendations.skipAvatar')}</button>
-          </div> : <button className="hero-button hero-button-chat" disabled={sending || saveError === 'usedInvite'} type="submit">
+            <button disabled={sending} type="submit" value="without-avatar">{translate('recommendations.skipAvatar')}</button>
+          </div> : <button className="hero-button hero-button-chat" disabled={sending} type="submit">
           {translate('recommendations.submit')}
         </button>}
-        {saveError && <p role="alert">{translate(`recommendations.${saveError}`)}</p>}
+        {sendFailed && <p role="alert">{translate('recommendations.sendError')}</p>}
       </div>
     </form>;
 }

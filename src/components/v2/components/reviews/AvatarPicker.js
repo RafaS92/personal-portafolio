@@ -97,7 +97,7 @@ export function AvatarPicker({
   }
   return <fieldset className="avatar-picker">
       <legend>{translate('recommendations.avatar.label')}</legend>
-      <p className="avatar-hint">{avatarUrl ? translate('recommendations.avatar.hint') : translate('recommendations.avatar.galleryOnly')}</p>
+      <p className="avatar-hint">{translate('recommendations.avatar.hint')}</p>
       <input type="hidden" name="avatarId" value={selected?.kind === 'gallery' ? selected.value : ''} />
       {selected?.kind === 'photo' && <input type="hidden" name="avatarImage" value={selected.value} />}
       <div className="avatar-actions">
@@ -106,7 +106,7 @@ export function AvatarPicker({
           </div>}
         <div className="avatar-controls">
           <button ref={chooseButton} type="button" aria-expanded={gallery} onClick={() => setGallery(!gallery)}>{translate('recommendations.avatar.choose')}</button>
-          <button type="button" disabled={!avatarUrl} onClick={() => fileInput.current?.click()}>{translate('recommendations.avatar.upload')}</button>
+          <button type="button" onClick={() => fileInput.current?.click()}>{translate('recommendations.avatar.upload')}</button>
           {selected?.kind === 'photo' && !working && <a className="avatar-download" href={selected.original} download="avatar.png">
               {translate('recommendations.avatar.download')}
             </a>}
