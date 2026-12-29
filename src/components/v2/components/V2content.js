@@ -21,22 +21,11 @@ function V2content({ locale }) {
   const contextData = useContext(AppContext);
   let darkmode = contextData.darkmode.darkTheme;
 
-  const darkStyles = {
-    backgroundColor: "#0a192f",
-    color: "white",
-  };
-
-  const lightStyles = {
-    backgroundColor: "#dbd4d4",
-    color: "black",
-  };
-
   return (
     <div
       className={`portfolio-theme portfolio-theme--${
         darkmode ? "dark" : "light"
       }`}
-      style={darkmode ? darkStyles : lightStyles}
     >
       <div className="Twrapper">
         <Hero onAskRafaBot={() => setIsChatOpen(true)} />

@@ -40,7 +40,18 @@ span {
   padding: clamp(1rem, 2.25vw, 2rem);
 }
 
+.portfolio-theme--dark {
+  background-color: #0a192f;
+  color: white;
+}
+
+.portfolio-theme--light {
+  background-color: #dbd4d4;
+  color: black;
+}
+
 .portfolio-theme {
+  --hero-accent: #ffb4aa;
   max-width: 100%;
   overflow-x: clip;
 }

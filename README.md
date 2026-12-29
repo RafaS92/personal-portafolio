@@ -1,5 +1,15 @@
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Recommendation form
+
+Start the recommendation service in the `portfolio-server` repository with
+`npm run reviews:server`, then run `npm start` here and open
+`http://127.0.0.1:3000/reviews`. The form and invitation routes are development-only.
+Set `REACT_APP_REVIEWS_API_URL` to the service URL including `/api` if it differs
+from `http://127.0.0.1:3002/api`. Restart the frontend after changing it.
+Keep the form's `recommendationRules.json` aligned with the copy in
+`portfolio-server/src/reviews-server` when changing the submission contract.
+
 ## Available Scripts
 
 In the project directory, you can run:

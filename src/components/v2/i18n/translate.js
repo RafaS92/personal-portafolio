@@ -1,6 +1,6 @@
 import React from 'react';
 import { FormattedMessage } from 'react-intl';
 
-const translate = (id,value={}) => <FormattedMessage id={id} vslues={{...value}} />;
+const translate = (id, values = {}) => <FormattedMessage id={id} values={values} />;
 
-export default translate
+export default translate;

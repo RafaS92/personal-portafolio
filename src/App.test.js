@@ -47,4 +47,16 @@ describe("App", () => {
 
     expect(container.textContent).toContain("Hello world");
   });
+
+  test.each(["/reviews", "/reviews/", "/reviews/invite/example"])(
+    "redirects %s home outside development",
+    (path) => {
+      window.history.replaceState({}, "", path);
+      act(() => {
+        ReactDOM.render(<App />, container);
+      });
+      expect(window.location.pathname).toBe("/");
+      expect(container.querySelector("#Projects-v2")).toBeTruthy();
+    }
+  );
 });
