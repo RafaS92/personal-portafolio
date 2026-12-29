@@ -5,5 +5,5 @@ export const portraits = Array.from({
   return [`women-${number}`, `men-${number}`];
 }).flat();
 export function portraitUrl(id) {
-  return require(`./assets/portraits/${id}.svg`).default;
+  return `/images/portraits/${id}.svg`;
 }

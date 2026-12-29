@@ -1,4 +1,3 @@
-import illustration from './assets/desk.png';
 import translate from '../../i18n/translate';
 import { useIntl } from 'react-intl';
 export function InvitationIntro() {
@@ -11,6 +10,6 @@ export function InvitationIntro() {
       </p>
       <h1 id="invitation-title">{heading.slice(0, -1)}<span>{heading.slice(-1)}</span></h1>
       <p className="greeting">{translate('recommendations.introduction')}</p>
-      <img className="rafa-illustration" src={illustration} alt="" width="1536" height="1024" />
+      <img className="rafa-illustration" src="/images/desk.png" alt="" width="1536" height="1024" />
     </section>;
 }
