@@ -51,7 +51,13 @@ export function avatarEndpoint(env) {
       form.set('complexity', 'low')
       form.set('n', '1')
       form.set('output_format', 'png')
-      form.set('prompt', 'Create a centered shoulders-up illustrated avatar of this person. Preserve the face, expression, hairstyle and skin tone. Include only accessories visible in the photograph. Use simple flat colors and dark outlines. Match the main colors of the photo background and simplify the setting into a few subtle shapes so the face stands out. If the background is plain, keep its original color. Include only the subject. Omit all text, lettering and background people.')
+      form.set('prompt', [
+        'Redraw the person as a hand-drawn 2D cartoon character for a square avatar. Frame them from the shoulders up with a slightly oversized head and a silhouette that reads at thumbnail size.',
+        'Build the likeness from a few distinctive shapes: the outline of their face, the sweep of their hair, the tilt of their brows and the curve of their mouth. Exaggerate their expression playfully. Preserve their skin tone, gaze, clothing colors and visible accessories.',
+        'Ink the silhouette with bold, tapered outlines. Draw the nose with a short stroke and group the hair into a few sweeping locks. Fill each shape with flat color and use at most one hard-edged shadow per shape. Omit photographic textures, individual hair strands, soft gradients and realistic skin rendering.',
+        'Redraw the actual background in the same cartoon style. Keep its recognizable objects in place as simple blocks of color, using thinner outlines so the face stands out. Keep a plain backdrop plain.',
+        'Include only the subject. Leave out lettering, logos and background people.'
+      ].join(' '))
       const edit = await fetch('https://api.openai.com/v1/images/edits', { method: 'POST', signal, headers, body: form })
       if (!edit.ok) return reply(502, {})
       const png = (await edit.json()).data?.[0]?.b64_json
