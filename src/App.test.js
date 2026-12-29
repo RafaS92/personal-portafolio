@@ -48,7 +48,29 @@ describe("App", () => {
     expect(container.textContent).toContain("Hello world");
   });
 
-  test.each(["/reviews", "/reviews/", "/reviews/invite/example"])(
+  test("opens the form after Railway accepts an invitation", async () => {
+    const token = "a".repeat(43);
+    const previousCrypto = global.crypto;
+    global.crypto = require("crypto").webcrypto;
+    const previousFetch = global.fetch;
+    global.fetch = jest.fn().mockResolvedValue({ status: 204 });
+    try {
+      window.history.replaceState({}, "", "/reviews/invite/" + token);
+      await act(async () => {
+        ReactDOM.render(<App />, container);
+      });
+      expect(global.fetch).toHaveBeenCalledWith(
+        expect.stringMatching(new RegExp("/api/invitations/" + token + "$")),
+        expect.any(Object)
+      );
+      expect(container.querySelector('textarea[name="recommendation"]')).toBeTruthy();
+    } finally {
+      global.crypto = previousCrypto;
+      global.fetch = previousFetch;
+    }
+  });
+
+  test.each(["/reviews", "/reviews/"])(
     "redirects %s home outside development",
     (path) => {
       window.history.replaceState({}, "", path);
