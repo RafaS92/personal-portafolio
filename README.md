@@ -1,69 +1,14 @@
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
-## Local reviews photo uploads
+## Recommendation form
 
-Run `npm run reviews:server` (Node 22.13+) alongside `npm start` and open
-`http://127.0.0.1:3000/reviews`. The independent reviews server listens on
-`127.0.0.1:3002` and reads `OPENAI_API_KEY` and `IMAGE_MODEL` from the local
-`.env`. Only this service needs to be running alongside the frontend for
-photo generation.
-
-## AWS review submissions
-
-The standalone reviews server uses the AWS `Reviews` table in `us-east-1`
-with a String partition key named `reviewId`. For local development, set
-`AWS_PROFILE=reviews-local-dev` and `AWS_REGION=us-east-1` in `.env`. Sign
-in with the IAM user and start the server:
-
-```sh
-aws login --profile reviews-local-dev --region us-east-1
-npm run reviews:server
-```
-
-Submit from `/reviews`, copy the `reviewId` from the Network response for
-`POST /api/submissions`, and look up that key in the DynamoDB console under **Reviews → Explore table items**.
-
-Submit saves the original, then calls OpenAI using the server-side
-`TRANSLATION_MODEL` (default `gpt-4.1-mini`). The receipt includes
-`translationStatus`. Inspect the record for `original`, `sourceLanguage`,
-`content.en`, and `content.es`. Approval stays pending. If translation fails,
-the submission is still accepted. Retry using the same review ID:
-
-```sh
-node --env-file=.env reviews-server/retry-translation.mjs <reviewId>
-```
-
-## Issue a review invitation
-
-From the repository root, run `npm run --silent reviews:invite` with your
-AWS profile signed in. Each run creates one unused invitation in the
-`Reviews` table and prints its private link after the write succeeds.
-The link uses `INVITE_BASE_URL` from the environment or defaults to
-`http://127.0.0.1:3000`. The web servers can be stopped while issuing a link.
-
-In **Reviews → Explore table items**, invitation records have
-`type = invitation`, `status = unused`, and a `reviewId` beginning with
-`INVITE#` followed by the SHA-256 hash of the token. Keep the printed link
-if you need it later. Open the link with the development frontend and reviews server running. Opening
-or refreshing checks availability. A valid submission creates a pending review
-and marks the invitation used in one DynamoDB transaction. The invitation's
-`submittedReviewId` identifies the resulting review. Public routing remains
-disabled until the reviews service is deployed.
-
-## Moving the reviews server
-
-Copy `reviews-server/` into the backend project and install its dependencies
-with `npm install` in that directory. Supply its AWS and OpenAI settings through
-the backend environment or its own private `.env`. Run `npm start` there.
-Set `REVIEWS_ALLOWED_ORIGINS` to the portfolio origin (comma-separated for
-multiple origins), and `INVITE_BASE_URL` to the portfolio URL so links open
-the form. Configure `REVIEWS_HOST` and `REVIEWS_PORT` for the hosting environment.
-
-Set `REACT_APP_REVIEWS_API_URL` in the portfolio to the backend URL including
-`/api`, then restart or rebuild the frontend. The form and invitation routes
-belong to the portfolio. The current routes are development-only.
-Keep the client and server copies of `recommendationRules.json` aligned when
-changing the submission contract.
+Start the recommendation service in the `portfolio-server` repository with
+`npm run reviews:server`, then run `npm start` here and open
+`http://127.0.0.1:3000/reviews`. The form and invitation routes are development-only.
+Set `REACT_APP_REVIEWS_API_URL` to the service URL including `/api` if it differs
+from `http://127.0.0.1:3002/api`. Restart the frontend after changing it.
+Keep the form's `recommendationRules.json` aligned with the copy in
+`portfolio-server/src/reviews-server` when changing the submission contract.
 
 ## Available Scripts
 
