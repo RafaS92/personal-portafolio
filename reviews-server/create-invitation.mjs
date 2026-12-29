@@ -1,4 +1,4 @@
-import { createHash, randomBytes } from 'node:crypto';
+import { randomBytes } from 'node:crypto';
 import { saveInvitation } from './database.mjs';
 
 try {
@@ -7,7 +7,7 @@ try {
   if (!['https:', 'http:'].includes(link.protocol) || link.username || link.password) {
     throw new Error('INVITE_BASE_URL must be an HTTP or HTTPS origin without credentials.');
   }
-  await saveInvitation(createHash('sha256').update(token).digest('hex'));
+  await saveInvitation(token);
   console.log(link.href);
 } catch (error) {
   console.error('Could not create invitation:', error.message);

@@ -44,6 +44,7 @@ export default {
     "recommendations.validation.required": "Please fill in this field.",
     "recommendations.validation.oneWordFormat": "Enter one word, such as “thoughtful” or “detail-oriented”.",
     "recommendations.validation.tooLong": "Use {limit} characters or fewer.",
+    "recommendations.usedInvite": "This invitation has already been used.",
     "recommendations.checkInvite": "Checking your invitation…",
     "recommendations.inviteUnavailable": "The invitation could not be checked. Please reload to try again.",
     "recommendations.received": "Your recommendation was received",

@@ -17,7 +17,7 @@ class App extends React.Component {
           <Switch>
             <Route exact path='/' component={Main} />
             <Route exact path='/ai' component={AiWork} />
-            {ReviewsPreview && <Route exact path='/reviews' component={ReviewsPreview} />}
+            {ReviewsPreview && <Route exact path={['/reviews', '/reviews/invite/:token']} component={ReviewsPreview} />}
             <Redirect from='/reviews' to='/' />
           </Switch>
         </BrowserRouter>

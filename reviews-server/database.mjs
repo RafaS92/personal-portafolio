@@ -1,15 +1,20 @@
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
-import { DynamoDBDocumentClient, GetCommand, PutCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
+import { DynamoDBDocumentClient, GetCommand, PutCommand, TransactWriteCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
+import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 
 const tableName = 'Reviews';
 const db = DynamoDBDocumentClient.from(new DynamoDBClient({ region: process.env.AWS_REGION || 'us-east-1' }));
 
-export async function saveInvitation(tokenHash) {
+export function invitationKey(token) {
+  return 'INVITE#' + createHash('sha256').update(token).digest('hex');
+}
+
+export async function saveInvitation(token) {
   await db.send(new PutCommand({
     TableName: tableName,
     Item: {
-      reviewId: 'INVITE#' + tokenHash,
+      reviewId: invitationKey(token),
       type: 'invitation',
       status: 'unused',
       createdAt: new Date().toISOString(),
@@ -18,25 +23,45 @@ export async function saveInvitation(tokenHash) {
   }));
 }
 
-export async function saveOriginal(reviewId, input) {
+export async function saveOriginal(reviewId, input, invitationId) {
   const { displayName, organization, formLanguage, avatar, relationship, title, oneWord, recommendation } = input;
   const original = { relationship, title, oneWord, recommendation };
   const fields = { displayName, organization, formLanguage, avatar: avatar ?? null, original };
+  if (invitationId) fields.invitationId = invitationId;
   const item = {
     reviewId, ...fields, createdAt: new Date().toISOString(),
     status: 'pending', translation: { status: 'queued' },
   };
+  const put = { TableName: tableName, Item: item, ConditionExpression: 'attribute_not_exists(reviewId)' };
   try {
-    await db.send(new PutCommand({
-      TableName: tableName, Item: item, ConditionExpression: 'attribute_not_exists(reviewId)',
-    }));
+    if (invitationId) {
+      await db.send(new TransactWriteCommand({ TransactItems: [
+        { Update: {
+          TableName: tableName, Key: { reviewId: invitationId },
+          ConditionExpression: '#type = :invite AND #status = :unused',
+          UpdateExpression: 'SET #status = :used, consumedAt = :now, submittedReviewId = :review',
+          ExpressionAttributeNames: { '#type': 'type', '#status': 'status' },
+          ExpressionAttributeValues: {
+            ':invite': 'invitation', ':unused': 'unused', ':used': 'used',
+            ':now': item.createdAt, ':review': reviewId,
+          },
+        } },
+        { Put: put },
+      ] }));
+    } else {
+      await db.send(new PutCommand(put));
+    }
     return { status: 201, item };
   } catch (error) {
-    if (error.name !== 'ConditionalCheckFailedException') throw error;
-    const { Item: previous } = await db.send(new GetCommand({
-      TableName: tableName, Key: { reviewId }, ConsistentRead: true,
-    }));
-    if (!previous || !Object.entries(fields).every(([key, value]) => isDeepStrictEqual(previous[key], value))) {
+    if (invitationId) {
+      if (error.name !== 'TransactionCanceledException') throw error;
+      const invitation = await getReview(invitationId);
+      if (invitation?.type !== 'invitation') return { status: 404 };
+      if (invitation.status !== 'unused' && invitation.submittedReviewId !== reviewId) return { status: 410 };
+      if (invitation.status === 'unused' && !error.CancellationReasons?.some(reason => reason.Code === 'ConditionalCheckFailed')) throw error;
+    } else if (error.name !== 'ConditionalCheckFailedException') throw error;
+    const previous = await getReview(reviewId);
+    if (!previous || previous.invitationId !== invitationId || !Object.entries(fields).every(([key, value]) => isDeepStrictEqual(previous[key], value))) {
       return { status: 409 };
     }
     return { status: 200, item: previous };

@@ -1,11 +1,11 @@
 import { randomUUID } from 'node:crypto';
 import { saveOriginal } from './database.mjs';
 import { ensureTranslation } from './translation-job.mjs';
-import rules from '../src/components/v2/components/reviews/recommendationRules.json' with { type: 'json' };
+import rules from './recommendationRules.json' with { type: 'json' };
 
 const oneWord = new RegExp('^(?:' + rules.oneWordPattern + ')$', 'u');
 
-export async function receiveSubmission(req, res) {
+export async function receiveSubmission(req, res, invitationId) {
   if (req.method !== 'POST') return res.writeHead(405, { Allow: 'POST' }).end();
   if (req.headers['content-type']?.split(';')[0] !== 'application/json') {
     return res.writeHead(415).end();
@@ -46,7 +46,7 @@ export async function receiveSubmission(req, res) {
   }
 
   try {
-    const { status, item } = await saveOriginal(reviewId, review);
+    const { status, item } = await saveOriginal(reviewId, review, invitationId);
     if (!item) return res.writeHead(status).end();
     const translationStatus = await ensureTranslation(item);
     res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });

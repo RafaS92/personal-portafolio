@@ -4,7 +4,7 @@ import { useRecommendationValidation } from './useRecommendationValidation';
 import { AvatarPicker } from './AvatarPicker';
 import translate from '../../i18n/translate';
 import { useIntl } from 'react-intl';
-export function RecommendationForm({ formLanguage }) {
+export function RecommendationForm({ formLanguage, token, onInvitationUnavailable }) {
   const { formatMessage } = useIntl();
   const [submitted, setSubmitted] = useState(false);
   const [sendFailed, setSendFailed] = useState(false);
@@ -41,7 +41,11 @@ export function RecommendationForm({ formLanguage }) {
     setSendFailed(false);
     try {
       const input = recommendationInput(new FormData(form), !skipAvatar, formLanguage);
-      await submitRecommendation(input, requestId);
+      const status = await submitRecommendation(input, requestId, token);
+      if (status === 404 || status === 410) {
+        onInvitationUnavailable(status);
+        return;
+      }
       setSubmitted(true);
     } catch {
       saved.current = false;

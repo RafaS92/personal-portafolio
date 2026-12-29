@@ -43,6 +43,7 @@ const spanishMessages = {
     "recommendations.validation.required": "Completa este campo.",
     "recommendations.validation.oneWordFormat": "Escribe una sola palabra, como «amable» o «creativo».",
     "recommendations.validation.tooLong": "Usa un máximo de {limit} caracteres.",
+    "recommendations.usedInvite": "Esta invitación ya se utilizó.",
     "recommendations.checkInvite": "Verificando tu invitación…",
     "recommendations.inviteUnavailable": "No se pudo verificar la invitación. Vuelve a cargar la página para intentarlo de nuevo.",
     "recommendations.received": "Se recibió tu recomendación",

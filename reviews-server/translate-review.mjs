@@ -1,5 +1,5 @@
 import OpenAI from 'openai';
-import rules from '../src/components/v2/components/reviews/recommendationRules.json' with { type: 'json' };
+import rules from './recommendationRules.json' with { type: 'json' };
 
 const fields = ['relationship', 'title', 'oneWord', 'recommendation'];
 const schema = {

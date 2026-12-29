@@ -44,7 +44,26 @@ The link uses `INVITE_BASE_URL` from the environment or defaults to
 In **Reviews → Explore table items**, invitation records have
 `type = invitation`, `status = unused`, and a `reviewId` beginning with
 `INVITE#` followed by the SHA-256 hash of the token. Keep the printed link
-if you need it later. Opening and redeeming invitations are planned for the next step.
+if you need it later. Open the link with the development frontend and reviews server running. Opening
+or refreshing checks availability. A valid submission creates a pending review
+and marks the invitation used in one DynamoDB transaction. The invitation's
+`submittedReviewId` identifies the resulting review. Public routing remains
+disabled until the reviews service is deployed.
+
+## Moving the reviews server
+
+Copy `reviews-server/` into the backend project and install its dependencies
+with `npm install` in that directory. Supply its AWS and OpenAI settings through
+the backend environment or its own private `.env`. Run `npm start` there.
+Set `REVIEWS_ALLOWED_ORIGINS` to the portfolio origin (comma-separated for
+multiple origins), and `INVITE_BASE_URL` to the portfolio URL so links open
+the form. Configure `REVIEWS_HOST` and `REVIEWS_PORT` for the hosting environment.
+
+Set `REACT_APP_REVIEWS_API_URL` in the portfolio to the backend URL including
+`/api`, then restart or rebuild the frontend. The form and invitation routes
+belong to the portfolio. The current routes are development-only.
+Keep the client and server copies of `recommendationRules.json` aligned when
+changing the submission contract.
 
 ## Available Scripts
 

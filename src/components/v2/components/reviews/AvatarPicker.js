@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import translate from '../../i18n/translate';
 import { useIntl } from 'react-intl';
 import { portraits, portraitUrl } from './avatars';
-const avatarUrl = process.env.REACT_APP_REVIEWS_AVATAR_URL || 'http://127.0.0.1:3002/api/avatar';
+import { reviewsApiUrl } from './recommendations';
+
+const avatarUrl = process.env.REACT_APP_REVIEWS_AVATAR_URL || reviewsApiUrl + '/avatar';
 
 // Keep the entire frame, including on portrait-oriented phone photos.
 async function resize(image, maxSide) {
