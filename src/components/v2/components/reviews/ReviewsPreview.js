@@ -19,7 +19,7 @@ function ReviewsContent({ language }) {
   }, [title]);
 
   return (
-    <div lang={language} className={`reviews-content ${darkmode.darkTheme ? 'light' : 'dark'}`}>
+    <div lang={language} className={`reviews-content portfolio-theme portfolio-theme--${darkmode.darkTheme ? 'dark' : 'light'}`}>
       <main className="page-width invitation">
         <InvitationIntro />
         <RecommendationForm />
@@ -35,8 +35,10 @@ export default function ReviewsPreview() {
   return (
     <AppContextProvider>
       <I18nProvider locale={english ? LOCALES.ENGLISH : LOCALES.SPANISH}>
-        <Navbar locale={english} changeLanguage={setLanguage} />
-        <ReviewsContent language={language} />
+        <div className="reviews-page">
+          <Navbar locale={english} changeLanguage={setLanguage} />
+          <ReviewsContent language={language} />
+        </div>
       </I18nProvider>
     </AppContextProvider>
   );

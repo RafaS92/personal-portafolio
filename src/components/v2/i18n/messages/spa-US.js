@@ -20,7 +20,7 @@ const spanishMessages = {
     "recommendations.recommendation": "Comparte tu experiencia",
     "recommendations.recommendationPlaceholder": "¿En qué trabajamos juntos? ¿Qué te gustó de trabajar conmigo?",
     "recommendations.oneWord": "Una palabra para describirme",
-    "recommendations.submit": "Enviar recomendación",
+    "recommendations.submit": "Enviar",
     "recommendations.avatar.label": "Avatar",
     "recommendations.avatar.hint": "Elige un avatar de la galería o crea tu propio avatar con una foto tuya!",
     "recommendations.avatar.choose": "Elegir un avatar",

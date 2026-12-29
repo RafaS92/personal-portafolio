@@ -113,7 +113,7 @@ export function RecommendationForm({
             <button type="button" onClick={() => setShowChoice(false)}>{translate('recommendations.wait')}</button>
             <button disabled={sending || saveError === 'usedInvite'} type="submit" value="without-avatar">{translate('recommendations.skipAvatar')}</button>
           </div> : <button disabled={sending || saveError === 'usedInvite'} type="submit">
-          {translate('recommendations.submit')} <span aria-hidden="true">→</span>
+          {translate('recommendations.submit')}
         </button>}
         {saveError && <p role="alert">{translate(`recommendations.${saveError}`)}</p>}
       </div>
