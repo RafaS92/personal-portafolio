@@ -5,6 +5,19 @@ import { isDeepStrictEqual } from 'node:util';
 const tableName = 'Reviews';
 const db = DynamoDBDocumentClient.from(new DynamoDBClient({ region: process.env.AWS_REGION || 'us-east-1' }));
 
+export async function saveInvitation(tokenHash) {
+  await db.send(new PutCommand({
+    TableName: tableName,
+    Item: {
+      reviewId: 'INVITE#' + tokenHash,
+      type: 'invitation',
+      status: 'unused',
+      createdAt: new Date().toISOString(),
+    },
+    ConditionExpression: 'attribute_not_exists(reviewId)',
+  }));
+}
+
 export async function saveOriginal(reviewId, input) {
   const { displayName, organization, formLanguage, avatar, relationship, title, oneWord, recommendation } = input;
   const original = { relationship, title, oneWord, recommendation };

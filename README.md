@@ -33,6 +33,19 @@ the submission is still accepted. Retry using the same review ID:
 node --env-file=.env reviews-server/retry-translation.mjs <reviewId>
 ```
 
+## Issue a review invitation
+
+From the repository root, run `npm run --silent reviews:invite` with your
+AWS profile signed in. Each run creates one unused invitation in the
+`Reviews` table and prints its private link after the write succeeds.
+The link uses `INVITE_BASE_URL` from the environment or defaults to
+`http://127.0.0.1:3000`. The web servers can be stopped while issuing a link.
+
+In **Reviews → Explore table items**, invitation records have
+`type = invitation`, `status = unused`, and a `reviewId` beginning with
+`INVITE#` followed by the SHA-256 hash of the token. Keep the printed link
+if you need it later. Opening and redeeming invitations are planned for the next step.
+
 ## Available Scripts
 
 In the project directory, you can run:

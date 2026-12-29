@@ -27,6 +27,7 @@
   "scripts": {
     "start": "react-scripts start",
     "reviews:server": "node --env-file=.env reviews-server/server.mjs",
+    "reviews:invite": "node --env-file=.env reviews-server/create-invitation.mjs",
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
