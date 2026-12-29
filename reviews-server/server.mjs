@@ -1,11 +1,13 @@
 import { createServer } from 'node:http';
 import { avatarEndpoint } from './avatar.mjs';
 
+import { receiveSubmission } from './submissions.mjs';
+
 const origins = new Set(['http://127.0.0.1:3000', 'http://localhost:3000']);
 const generateAvatar = avatarEndpoint(process.env);
 
 createServer((req, res) => {
-  if (req.url !== '/api/avatar') {
+  if (req.url !== '/api/avatar' && req.url !== '/api/submissions') {
     res.writeHead(404).end();
     return;
   }
@@ -22,6 +24,7 @@ createServer((req, res) => {
     }).end();
     return;
   }
+  if (req.url === '/api/submissions') return receiveSubmission(req, res);
   return generateAvatar(req, res);
 }).listen(3002, '127.0.0.1', () => {
   console.log('Reviews avatar service listening on http://127.0.0.1:3002');

@@ -22,7 +22,7 @@ function ReviewsContent({ language }) {
     <div lang={language} className={`reviews-content portfolio-theme portfolio-theme--${darkmode.darkTheme ? 'dark' : 'light'}`}>
       <main className="page-width invitation">
         <InvitationIntro />
-        <RecommendationForm />
+        <RecommendationForm formLanguage={language} />
       </main>
     </div>
   );

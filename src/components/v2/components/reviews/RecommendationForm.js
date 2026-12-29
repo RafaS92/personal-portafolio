@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { recommendationInput, saveDemoRecommendation, submitInvitation } from './recommendations';
+import { recommendationInput, sendDemoRecommendation, saveDemoRecommendation, submitInvitation } from './recommendations';
 import { useRecommendationValidation } from './useRecommendationValidation';
 import { AvatarPicker } from './AvatarPicker';
 import translate from '../../i18n/translate';
 import { useIntl } from 'react-intl';
 export function RecommendationForm({
-  token
+  token, formLanguage
 }) {
   const { formatMessage } = useIntl();
   const [submitted, setSubmitted] = useState(false);
@@ -42,7 +42,7 @@ export function RecommendationForm({
     setSending(true);
     setSaveError(null);
     try {
-      const input = recommendationInput(new FormData(form), !skipAvatar);
+      const input = recommendationInput(new FormData(form), !skipAvatar, formLanguage);
       if (token) {
         const response = await submitInvitation(token, requestId, input);
         if (response.status === 410) {
@@ -51,12 +51,19 @@ export function RecommendationForm({
         }
         if (response.status !== 201 && response.status !== 204) throw new Error('Submission failed');
       } else {
-        saveDemoRecommendation(input);
+        await sendDemoRecommendation(input);
+        try {
+          saveDemoRecommendation(input);
+        } catch {
+          saved.current = false;
+          setSaveError('saveError');
+          return;
+        }
       }
       setSubmitted(true);
     } catch {
       saved.current = false;
-      setSaveError(token ? 'sendError' : 'saveError');
+      setSaveError('sendError');
     } finally {
       setSending(false);
     }
