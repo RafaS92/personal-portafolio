@@ -70,7 +70,15 @@ function Navbar(props) {
     setClick(!click);
   };
 
-  const closeMobileMenue = () => setClick(false);
+  const goToSection = (id) => {
+    setClick(false);
+    if (window.location.pathname === '/') {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.location.assign('/#' + id);
+    }
+  };
+
 
   return (
     <>
@@ -80,12 +88,7 @@ function Navbar(props) {
             <button
               type="button"
               aria-label="Go to hero section"
-              onClick={() => {
-                closeMobileMenue();
-                document
-                  .getElementById("hero")
-                  ?.scrollIntoView({ behavior: "smooth" });
-              }}
+              onClick={() => goToSection("hero")}
             >
               <img
                 alt=""
@@ -166,12 +169,7 @@ function Navbar(props) {
               <button
                 type="button"
                 className="nav-links"
-                onClick={() => {
-                  closeMobileMenue();
-                  document
-                    .getElementById("About-v2")
-                    ?.scrollIntoView({ behavior: "smooth" });
-                }}
+                onClick={() => goToSection("About-v2")}
               >
                 {translate("nav1")}
               </button>
@@ -180,12 +178,7 @@ function Navbar(props) {
               <button
                 type="button"
                 className="nav-links"
-                onClick={() => {
-                  closeMobileMenue();
-                  document
-                    .getElementById("Services-v2")
-                    ?.scrollIntoView({ behavior: "smooth" });
-                }}
+                onClick={() => goToSection("Services-v2")}
               >
                 {translate("nav2")}
               </button>
@@ -194,12 +187,7 @@ function Navbar(props) {
               <button
                 type="button"
                 className="nav-links"
-                onClick={() => {
-                  closeMobileMenue();
-                  document
-                    .getElementById("Technologies-v2")
-                    ?.scrollIntoView({ behavior: "smooth" });
-                }}
+                onClick={() => goToSection("Technologies-v2")}
               >
                 {translate("nav3")}
               </button>
@@ -208,12 +196,7 @@ function Navbar(props) {
               <button
                 type="button"
                 className="nav-links"
-                onClick={() => {
-                  closeMobileMenue();
-                  document
-                    .getElementById("Projects-v2")
-                    ?.scrollIntoView({ behavior: "smooth" });
-                }}
+                onClick={() => goToSection("Projects-v2")}
               >
                 {translate("nav4")}
               </button>
@@ -222,12 +205,7 @@ function Navbar(props) {
               <button
                 type="button"
                 className="nav-links"
-                onClick={() => {
-                  closeMobileMenue();
-                  document
-                    .getElementById("Other-v2")
-                    ?.scrollIntoView({ behavior: "smooth" });
-                }}
+                onClick={() => goToSection("Other-v2")}
               >
                 {translate("nav5")}
               </button>
@@ -236,12 +214,7 @@ function Navbar(props) {
               <button
                 type="button"
                 className="nav-links"
-                onClick={() => {
-                  closeMobileMenue();
-                  document
-                    .getElementById("Contact-v2")
-                    ?.scrollIntoView({ behavior: "smooth" });
-                }}
+                onClick={() => goToSection("Contact-v2")}
               >
                 {translate("nav6")}
               </button>
