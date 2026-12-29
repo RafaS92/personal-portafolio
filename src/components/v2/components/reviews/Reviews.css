@@ -269,15 +269,24 @@
 }
 
 .reviews-content .avatar-actions {
-  display: flex;
+  container: avatar-actions / inline-size;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.reviews-content .avatar-controls {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .5rem;
 }
 
 .reviews-content .avatar-download {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   text-decoration: none;
 }
 
@@ -309,20 +318,8 @@
 }
 
 .reviews-content .selected-portrait {
-  position: relative;
-}
-
-.reviews-content .selected-portrait button {
-  position: absolute;
-  top: -2px;
-  right: -2px;
-  width: 1.625rem;
-  height: 1.625rem;
-  min-height: 0;
-  padding: 0;
-  border-radius: 50%;
-  font-size: 1.125rem;
-  line-height: 1;
+  grid-column: 1;
+  width: 77px;
 }
 
 .reviews-content .portrait-grid button {
@@ -410,4 +407,15 @@
   font-size: .8125rem;
   font-weight: 400;
   line-height: 1.4;
+}
+
+@container avatar-actions (max-width: 24rem) {
+  .reviews-content .avatar-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reviews-content .avatar-controls > * {
+    justify-content: center;
+  }
+
 }

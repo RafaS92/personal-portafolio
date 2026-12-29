@@ -1,5 +1,13 @@
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Local reviews photo uploads
+
+Run `npm run reviews:server` (Node 22.13+) alongside `npm start` and open
+`http://127.0.0.1:3000/reviews`. The independent reviews server listens on
+`127.0.0.1:3002` and reads `OPENAI_API_KEY` and `IMAGE_MODEL` from the local
+`.env`. Only this service needs to be running alongside the frontend for
+photo generation.
+
 ## Available Scripts
 
 In the project directory, you can run:

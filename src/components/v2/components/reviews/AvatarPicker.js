@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import translate from '../../i18n/translate';
 import { useIntl } from 'react-intl';
 import { portraits, portraitUrl } from './avatars';
+const avatarUrl = process.env.REACT_APP_REVIEWS_AVATAR_URL || 'http://127.0.0.1:3002/api/avatar';
+
 // Keep the entire frame, including on portrait-oriented phone photos.
 async function resize(image, maxSide) {
   const bitmap = await createImageBitmap(image);
@@ -66,7 +68,7 @@ export function AvatarPicker({
         return;
       }
       if (!photo) throw new Error('Unable to prepare photo');
-      const response = await fetch(process.env.REACT_APP_REVIEWS_AVATAR_URL, {
+      const response = await fetch(avatarUrl, {
         method: 'POST',
         signal: job.signal,
         body: photo
@@ -95,23 +97,29 @@ export function AvatarPicker({
   }
   return <fieldset className="avatar-picker">
       <legend>{translate('recommendations.avatar.label')}</legend>
-      <p className="avatar-hint">{process.env.REACT_APP_REVIEWS_AVATAR_URL ? translate('recommendations.avatar.hint') : translate('recommendations.avatar.galleryOnly')}</p>
+      <p className="avatar-hint">{avatarUrl ? translate('recommendations.avatar.hint') : translate('recommendations.avatar.galleryOnly')}</p>
       <input type="hidden" name="avatarId" value={selected?.kind === 'gallery' ? selected.value : ''} />
       {selected?.kind === 'photo' && <input type="hidden" name="avatarImage" value={selected.value} />}
       <div className="avatar-actions">
         {(working || selected) && <div className="selected-portrait">
             {working ? <div className="avatar-loading" aria-hidden="true"><span /></div> : selected && <img className="portrait" src={selected.kind === 'gallery' ? portraitUrl(selected.value) : selected.value} alt={formatMessage({ id: 'recommendations.avatar.selected' })} width="77" height="77" />}
-            <button type="button" aria-label={working ? formatMessage({ id: 'recommendations.avatar.cancel' }) : formatMessage({ id: 'recommendations.avatar.remove' })} title={working ? formatMessage({ id: 'recommendations.avatar.cancel' }) : formatMessage({ id: 'recommendations.avatar.remove' })} onClick={() => {
-          stop();
-          if (!working) setSelected(null);
-          chooseButton.current?.focus();
-        }}>×</button>
           </div>}
-        <button ref={chooseButton} type="button" aria-expanded={gallery} onClick={() => setGallery(!gallery)}>{translate('recommendations.avatar.choose')}</button>
-        <button type="button" disabled={!process.env.REACT_APP_REVIEWS_AVATAR_URL} onClick={() => fileInput.current?.click()}>{translate('recommendations.avatar.upload')}</button>
-        {selected?.kind === 'photo' && !working && <a className="avatar-download" href={selected.original} download="avatar.png">
-            {translate('recommendations.avatar.download')}
-          </a>}
+        <div className="avatar-controls">
+          <button ref={chooseButton} type="button" aria-expanded={gallery} onClick={() => setGallery(!gallery)}>{translate('recommendations.avatar.choose')}</button>
+          <button type="button" disabled={!avatarUrl} onClick={() => fileInput.current?.click()}>{translate('recommendations.avatar.upload')}</button>
+          {selected?.kind === 'photo' && !working && <a className="avatar-download" href={selected.original} download="avatar.png">
+              {translate('recommendations.avatar.download')}
+            </a>}
+          {(working || selected) && (
+            <button type="button" onClick={() => {
+              stop();
+              if (!working) setSelected(null);
+              chooseButton.current?.focus();
+            }}>
+              {translate(working ? 'recommendations.avatar.cancel' : 'recommendations.avatar.remove')}
+            </button>
+          )}
+        </div>
       </div>
       <p className="avatar-status" role="status">{notice && translate(`recommendations.avatar.${notice}`)}</p>
       <input hidden type="file" accept="image/jpeg,image/png,image/webp" ref={fileInput} onChange={event => {
