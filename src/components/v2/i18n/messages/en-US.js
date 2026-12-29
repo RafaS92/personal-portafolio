@@ -21,7 +21,7 @@ export default {
     "recommendations.recommendation": "Share your experience",
     "recommendations.recommendationPlaceholder": "What did we work on together? What did you like about working together?",
     "recommendations.oneWord": "One word to describe me",
-    "recommendations.submit": "Submit recommendation",
+    "recommendations.submit": "Submit",
     "recommendations.avatar.label": "Avatar",
     "recommendations.avatar.hint": "Pick an avatar from the gallery, or create an avatar of yourself with a picture!",
     "recommendations.avatar.choose": "Choose an avatar",
