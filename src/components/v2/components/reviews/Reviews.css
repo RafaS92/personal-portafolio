@@ -135,6 +135,65 @@
   gap: 1rem;
 }
 
+.reviews-content .relationship-field legend {
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  text-transform: none;
+}
+
+.reviews-content .relationship-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--review-input);
+}
+
+.relationship-options label {
+  position: relative;
+  display: flex;
+  cursor: pointer;
+}
+
+.relationship-options input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.relationship-options label > span {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.25rem;
+  border-radius: 0.4rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.relationship-options svg {
+  flex: 0 0 1rem;
+  width: 1rem;
+  height: 1rem;
+}
+
+.relationship-options input:checked + span {
+  background: #c62b70;
+  color: white;
+}
+
+.relationship-options input:focus-visible + span {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
 .reviews-content .field {
   display: grid;
   gap: 0.5rem;

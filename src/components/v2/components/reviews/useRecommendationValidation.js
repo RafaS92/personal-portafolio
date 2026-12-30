@@ -6,10 +6,17 @@ const {
   oneWordPattern
 } = rules;
 function checkField(name, field) {
-  const value = field.value.trim();
+  const value = field.type === 'radio' ? field.form.elements.namedItem(name).value : field.value.trim();
   if (field.required && !value) return 'required';
   if ([...value].length > fieldRules[name].limit) return 'tooLong';
   if (field.validity.patternMismatch) return 'oneWordFormat';
+}
+function namedField(form, name) {
+  const control = form.elements.namedItem(name);
+  return control instanceof Element ? control : control[0];
+}
+export function fieldsAreValid(form) {
+  return Object.keys(fieldRules).every(name => !checkField(name, namedField(form, name)));
 }
 export function useRecommendationValidation() {
   const [errors, setErrors] = useState({});
@@ -46,7 +53,7 @@ export function useRecommendationValidation() {
     const problems = {};
     let firstInvalid;
     for (const name of Object.keys(fieldRules)) {
-      const field = form.elements.namedItem(name);
+      const field = namedField(form, name);
       const problem = checkField(name, field);
       if (problem) {
         problems[name] = problem;
