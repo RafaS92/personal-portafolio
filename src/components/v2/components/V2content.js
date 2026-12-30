@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import Skills from "./Skills";
 import Projects from "./Projects";
+import Testimonials from "./Testimonials";
 import Resume from "./Resume";
 import Hero from "./Hero";
 import About from "./About";
@@ -34,6 +35,7 @@ function V2content({ locale }) {
         <Skills />
         <Projects locale={locale} />
         <Resume />
+        <Testimonials />
         <ContactSection />
         <Chatbot
           locale={locale ? "en" : "es"}

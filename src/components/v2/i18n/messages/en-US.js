@@ -3,6 +3,13 @@ import { LOCALES } from "../locales";
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
   [LOCALES.ENGLISH]: {
+    "testimonials.inOneWord": "IN ONE WORD",
+    "testimonials.heading": "Testimonials",
+    "testimonials.sample": "Sample testimonials",
+    "testimonials.read": "Read full testimonial",
+    "testimonials.close": "Close",
+    "testimonials.previous": "Previous testimonial",
+    "testimonials.next": "Next testimonial",
     // Recommendations
     "recommendations.documentTitle": "A few words from you · Rafael Valdez",
     "recommendations.switchLanguage": "Switch to Spanish",

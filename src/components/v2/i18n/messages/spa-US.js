@@ -2,6 +2,13 @@ import { LOCALES } from "../locales";
 
 const spanishMessages = {
   [LOCALES.SPANISH]: {
+    "testimonials.inOneWord": "EN UNA PALABRA",
+    "testimonials.heading": "Testimonios",
+    "testimonials.sample": "Testimonios de ejemplo",
+    "testimonials.read": "Leer el testimonio completo",
+    "testimonials.close": "Cerrar",
+    "testimonials.previous": "Testimonio anterior",
+    "testimonials.next": "Testimonio siguiente",
     // Recommendations
     "recommendations.documentTitle": "Unas palabras tuyas · Rafael Valdez",
     "recommendations.switchLanguage": "Cambiar al inglés",

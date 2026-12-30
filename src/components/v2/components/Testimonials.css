@@ -1,0 +1,129 @@
+.testimonials {
+  --surface: #121d30;
+  --titlebar: #202b3b;
+  --section-bg: #06152b;
+  --border: #35465d;
+  --muted: #bfcbda;
+  --accent: #ff689b;
+  --gap: clamp(.75rem, 1.4vw, 1.5rem);
+  padding: clamp(1.5rem, 4vw, 4rem);
+}
+
+.portfolio-theme--light .testimonials {
+  --surface: #faf7f7;
+  --titlebar: #e8e2e4;
+  --section-bg: #e9e3e3;
+  --border: #cabfc2;
+  --muted: #5e5157;
+  --accent: #ac1b50;
+}
+
+.testimonials__header { text-align: center; margin-bottom: clamp(1.5rem, 3vw, 2.75rem); }
+.Twrapper .testimonials__header h1 { margin-bottom: .4rem; }
+.testimonials small { display: block; color: var(--muted); }
+.testimonials__track {
+  position: relative;
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-behavior: auto;
+  scrollbar-width: none;
+}
+.testimonials__track::-webkit-scrollbar { display: none; }
+.testimonials figure {
+  flex: 0 0 calc((100% - 2 * var(--gap)) / 3);
+  min-width: 0;
+  margin: 0;
+  --inset: clamp(1rem, 1.5vw, 1.4rem);
+  padding: 0 var(--inset) var(--inset);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: .9rem;
+}
+.testimonials__titlebar {
+  position: relative;
+  margin: 0 calc(-1 * var(--inset)) var(--inset);
+  padding: .6rem 3.5rem;
+  background: var(--titlebar);
+  color: var(--muted);
+  text-align: center;
+  font: .7rem/1.4 ui-monospace, monospace;
+}
+.testimonials__titlebar i {
+  position: absolute;
+  left: .75rem;
+  top: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff6868;
+  box-shadow: 15px 0 #edb94f, 30px 0 #56b887;
+}
+.testimonials__byline, .testimonials__author { display: flex; align-items: center; gap: .75rem; }
+.testimonials__word-label { font-size: .65rem; line-height: 1.4; letter-spacing: .07em; margin-bottom: .15rem; }
+.testimonials__word { color: var(--accent); overflow-wrap: anywhere; }
+.testimonials__author { margin-bottom: 1rem; }
+.testimonials__author img { width: 56px; height: 56px; border-radius: 50%; }
+.testimonials__author h3 { margin: 0; }
+.testimonials figure > .testimonials__word { margin-bottom: .85rem; font-size: .95rem; font-weight: 600; }
+.testimonials blockquote {
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.5rem);
+  line-height: 1.4;
+  font-weight: 500;
+}
+.testimonials figure blockquote {
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+}
+.testimonials figcaption { margin-top: auto; }
+.testimonials figcaption img { width: 44px; height: 44px; border-radius: 50%; }
+.testimonials__controls { display: flex; justify-content: center; gap: .75rem; margin-top: 1.5rem; }
+.testimonials__controls button {
+  width: 48px; height: 44px; border-radius: .75rem;
+  background: var(--surface); border: 1px solid var(--border);
+  color: inherit; font-size: 1.5rem; line-height: 1;
+}
+.testimonials__controls button:last-child { background: var(--accent); color: var(--section-bg); }
+.testimonials :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 900px) {
+  .testimonials figure { flex-basis: calc((93% - 2 * var(--gap)) / 2); }
+}
+@media (max-width: 600px) {
+  .testimonials figure { flex-basis: calc(93% - var(--gap)); }
+}
+
+.testimonials__read {
+  display: block;
+  margin: 0 0 .5rem;
+  color: var(--accent);
+  font: inherit;
+  text-align: start;
+  font-size: .875rem;
+  text-decoration: none;
+  text-underline-offset: .2em;
+}
+.testimonials__read:hover { text-decoration: underline; }
+.testimonials__dialog {
+  margin: auto;
+  width: min(36rem, calc(100% - 2rem));
+  max-height: 85vh;
+  overflow: auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  color: inherit;
+}
+.testimonials__dialog::backdrop { background: rgb(0 0 0 / 65%); }
+.testimonials blockquote { overflow-wrap: anywhere; }
+.testimonials__dialog blockquote { margin-top: 1.5rem; white-space: pre-wrap; }
+.testimonials__dialog button {
+  border-radius: .6rem;
+  padding: .55rem 1rem;
+  background: var(--accent);
+  color: var(--section-bg);
+}
