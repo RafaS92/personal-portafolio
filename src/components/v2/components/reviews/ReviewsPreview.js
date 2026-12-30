@@ -54,15 +54,14 @@ function ReviewsContent({ language, token }) {
   );
 }
 
-export default function ReviewsPreview({ match }) {
-  const [language, setLanguage] = useState('en');
+export default function ReviewsPreview({ match, language, selectLanguage }) {
   const english = language === 'en';
 
   return (
     <AppContextProvider>
       <I18nProvider locale={english ? LOCALES.ENGLISH : LOCALES.SPANISH}>
         <div className="reviews-page">
-          <Navbar locale={english} changeLanguage={setLanguage} />
+          <Navbar locale={english} changeLanguage={selectLanguage} />
           <ReviewsContent key={match.url} language={language} token={match.params.token} />
         </div>
       </I18nProvider>
