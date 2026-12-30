@@ -60,7 +60,7 @@ const spanishMessages = {
     "recommendations.usedInvite": "Esta invitación ya se utilizó.",
     "recommendations.checkInvite": "Verificando tu invitación…",
     "recommendations.inviteUnavailable": "No se pudo verificar la invitación. Vuelve a cargar la página para intentarlo de nuevo.",
-    "recommendations.received": "Se recibió tu recomendación. ¡Gracias por compartir tu experiencia!",
+    "recommendations.received": "Se recibió tu recomendación.",
     "recommendations.sendError": "No se pudo confirmar el envío. Tu borrador sigue aquí. Vuelve a intentarlo.",
 
     botQuestion:

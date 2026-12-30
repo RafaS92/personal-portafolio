@@ -258,9 +258,13 @@
   font-weight: 700;
 }
 
-.reviews-content .form-actions button:disabled {
-  cursor: not-allowed;
+.reviews-content .form-actions .hero-button:disabled {
+  background: #462637;
+  border-color: #654050;
+  color: #d2c3ca;
   opacity: 1;
+  pointer-events: none;
+  transition: none;
 }
 
 .reviews-content .submission-confirmation {
@@ -465,6 +469,7 @@
 
 .reviews-content .confirmation-image {
   display: block;
+  margin-inline: auto;
   width: min(10rem, 100%);
   height: auto;
 }

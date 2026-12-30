@@ -61,7 +61,7 @@ export default {
     "recommendations.usedInvite": "This invitation has already been used.",
     "recommendations.checkInvite": "Checking your invitation…",
     "recommendations.inviteUnavailable": "The invitation could not be checked. Please reload to try again.",
-    "recommendations.received": "Your recommendation was received. Thanks for sharing your thoughts!",
+    "recommendations.received": "Your recommendation was received!",
     "recommendations.sendError": "Your submission could not be confirmed. Your draft is still here. Please try again.",
 
     botQuestion:
