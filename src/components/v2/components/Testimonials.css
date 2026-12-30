@@ -114,15 +114,27 @@
   margin: auto;
   width: min(36rem, calc(100% - 2rem));
   max-height: 85vh;
+  max-height: 85dvh;
   overflow: auto;
   padding: clamp(1.5rem, 4vw, 2.5rem);
   border-radius: 1.25rem;
   background: var(--surface);
   color: inherit;
 }
+.testimonials__dialog[open] {
+  display: grid;
+  grid-template-rows: auto auto auto minmax(3lh, 1fr) auto;
+}
 .testimonials__dialog::backdrop { background: rgb(0 0 0 / 65%); }
 .testimonials blockquote { overflow-wrap: anywhere; }
-.testimonials__dialog blockquote { margin-top: 1.5rem; white-space: pre-wrap; }
+.testimonials__dialog blockquote {
+  margin-block: 1rem;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  white-space: pre-wrap;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.5;
+}
 .testimonials figcaption .testimonials__action { margin-bottom: .5rem; }
 .testimonials__dialog .testimonials__action {
   min-height: 44px;

@@ -195,7 +195,7 @@ function Carousel({ items }) {
           </header>
           <small className="testimonials__word-label">{formatMessage({ id: "testimonials.inOneWord" })}</small>
           <strong className="testimonials__word">{reading.oneWord}</strong>
-          <blockquote>{reading.quote}</blockquote>
+          <blockquote tabIndex={0}>{reading.quote}</blockquote>
           <button type="button" className="hero-button hero-button-chat testimonials__action" onClick={() => dialog.current.close()}>
             {formatMessage({ id: "testimonials.close" })}
           </button>
