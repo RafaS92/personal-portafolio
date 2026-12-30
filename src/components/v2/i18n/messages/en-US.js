@@ -50,6 +50,7 @@ export default {
     "recommendations.avatar.unavailable": "Avatar generation is unavailable. Try uploading again or choose a gallery portrait.",
     "recommendations.avatar.cancel": "Cancel generation",
     "recommendations.sorry": "Sorry!",
+    "recommendations.sending": "Sending your recommendation…",
     "recommendations.thanks": "Thanks for sharing!",
     "recommendations.pendingAvatar": "Your avatar is still being created. You can wait and submit when it’s ready, or submit now without an avatar.",
     "recommendations.wait": "Wait for avatar",

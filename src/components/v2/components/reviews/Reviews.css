@@ -526,6 +526,22 @@
   box-shadow: 0 1rem 3rem var(--shadow);
 }
 
+.review-submit-progress {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  padding-block: 1rem;
+  text-align: center;
+}
+
+.review-submit-progress .review-spinner {
+  width: 5rem;
+  height: 5rem;
+  border: .45rem solid rgb(246 60 122 / 24%);
+  border-top-color: var(--review-accent);
+  border-right-color: var(--review-accent);
+}
+
 .review-submit-dialog::backdrop { background: rgb(4 14 31 / 65%); }
 
 .review-submit-dialog h2 { margin: 0; font-size: 1.4rem; }

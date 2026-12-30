@@ -45,7 +45,6 @@ export function RecommendationForm({ formLanguage, token, onInvitationUnavailabl
     const input = pendingInput.current;
     if (!input || saved.current) return;
     saved.current = true;
-    submitDialog.current.close();
     setSending(true);
     setSendFailed(false);
     try {
@@ -59,6 +58,7 @@ export function RecommendationForm({ formLanguage, token, onInvitationUnavailabl
       saved.current = false;
       setSendFailed(true);
     } finally {
+      submitDialog.current?.close();
       setSending(false);
     }
   }
@@ -132,13 +132,20 @@ export function RecommendationForm({ formLanguage, token, onInvitationUnavailabl
         {sendFailed && <p role="alert">{translate('recommendations.sendError')}</p>}
       </div>
       <dialog ref={submitDialog} className="review-submit-dialog" aria-labelledby="review-submit-title"
-        aria-describedby="review-submit-description" onClose={() => { pendingInput.current = null; }}>
-        <h2 id="review-submit-title">{translate('recommendations.confirmTitle')}</h2>
-        <p id="review-submit-description">{translate('recommendations.confirmDescription')}</p>
-        <div className="review-dialog-actions">
-          <button type="button" onClick={() => submitDialog.current.close()}>{translate('recommendations.cancel')}</button>
-          <button type="button" className="review-dialog-confirm" onClick={confirmSubmission}>{translate('recommendations.confirm')}</button>
-        </div>
+        aria-describedby={sending ? undefined : 'review-submit-description'}
+        onCancel={event => { if (sending) event.preventDefault(); }}
+        onClose={() => { pendingInput.current = null; }}>
+        {sending ? <div className="review-submit-progress" role="status">
+          <span className="review-spinner" aria-hidden="true" />
+          <h2 id="review-submit-title">{translate('recommendations.sending')}</h2>
+        </div> : <>
+          <h2 id="review-submit-title">{translate('recommendations.confirmTitle')}</h2>
+          <p id="review-submit-description">{translate('recommendations.confirmDescription')}</p>
+          <div className="review-dialog-actions">
+            <button type="button" onClick={() => submitDialog.current.close()}>{translate('recommendations.cancel')}</button>
+            <button type="button" className="review-dialog-confirm" onClick={confirmSubmission}>{translate('recommendations.confirm')}</button>
+          </div>
+        </>}
       </dialog>
     </form>;
 }

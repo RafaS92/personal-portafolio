@@ -129,11 +129,30 @@
 .testimonials blockquote { overflow-wrap: anywhere; }
 .testimonials__dialog blockquote {
   margin-block: 1rem;
+  padding-inline-end: .75rem;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   overscroll-behavior-y: contain;
   white-space: pre-wrap;
   font-size: clamp(1rem, 1.2vw, 1.125rem);
   line-height: 1.5;
+}
+.testimonials__dialog blockquote::-webkit-scrollbar {
+  width: 6px;
+}
+.testimonials__dialog blockquote::-webkit-scrollbar-track {
+  background: var(--border);
+  border-radius: 6px;
+}
+.testimonials__dialog blockquote::-webkit-scrollbar-thumb {
+  background: currentColor;
+  border-radius: 6px;
+}
+@supports not selector(::-webkit-scrollbar) {
+  .testimonials__dialog blockquote {
+    scrollbar-width: thin;
+    scrollbar-color: currentColor var(--border);
+  }
 }
 .testimonials figcaption .testimonials__action { margin-bottom: .5rem; }
 .testimonials__dialog .testimonials__action {

@@ -50,3 +50,34 @@ test('the relationship defaults to teammate and both choices pass submission val
     act(() => { ReactDOM.unmountComponentAtNode(container); });
   }
 });
+
+test.each([201, 503])('shows submission progress until the backend returns %i', async status => {
+  const container = document.createElement('div');
+  const originalFetch = global.fetch;
+  let respond;
+  global.fetch = jest.fn(() => new Promise(resolve => { respond = resolve; }));
+  try {
+    act(() => {
+      ReactDOM.render(<I18nProvider locale={LOCALES.ENGLISH}><RecommendationForm /></I18nProvider>, container);
+    });
+    const form = container.querySelector('form');
+    form.elements.displayName.value = 'Alex';
+    form.elements.oneWord.value = 'Helpful';
+    form.elements.recommendation.value = 'Great teammate.';
+    const dialog = form.querySelector('dialog');
+    dialog.showModal = jest.fn();
+    dialog.close = jest.fn();
+    act(() => { Simulate.click(form.querySelector('[aria-expanded]')); });
+    act(() => { Simulate.click(form.querySelector('.portrait-grid button')); });
+    act(() => { Simulate.submit(form); });
+    act(() => { Simulate.click(dialog.querySelector('.review-dialog-confirm')); });
+    expect(dialog.querySelector('[role="status"]')).toHaveTextContent('Sending your recommendation');
+    expect(dialog.close).not.toHaveBeenCalled();
+    await act(async () => { respond({ ok: status === 201, status }); });
+    expect(container.querySelector('.review-submit-progress')).toBeNull();
+    expect(container.querySelector(status === 201 ? '.submission-confirmation' : '[role="alert"]')).toBeTruthy();
+  } finally {
+    global.fetch = originalFetch;
+    act(() => { ReactDOM.unmountComponentAtNode(container); });
+  }
+});
