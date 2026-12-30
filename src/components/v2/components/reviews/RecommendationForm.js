@@ -17,6 +17,8 @@ export function RecommendationForm({ formLanguage, token, onInvitationUnavailabl
     fieldError,
     validateForm
   } = useRecommendationValidation();
+  const submitDialog = useRef(null);
+  const pendingInput = useRef(null);
   const saved = useRef(false);
   const confirmation = useRef(null);
   useEffect(() => {
@@ -25,7 +27,7 @@ export function RecommendationForm({ formLanguage, token, onInvitationUnavailabl
   useEffect(() => {
     if (!avatarWorking) setShowChoice(false);
   }, [avatarWorking]);
-  async function submit(event) {
+  function submit(event) {
     event.preventDefault();
     if (saved.current) return;
     const form = event.currentTarget;
@@ -36,11 +38,18 @@ export function RecommendationForm({ formLanguage, token, onInvitationUnavailabl
       setShowChoice(true);
       return;
     }
+    pendingInput.current = recommendationInput(new FormData(form), !skipAvatar, formLanguage);
+    submitDialog.current.showModal();
+  }
+
+  async function confirmSubmission() {
+    const input = pendingInput.current;
+    if (!input || saved.current) return;
     saved.current = true;
+    submitDialog.current.close();
     setSending(true);
     setSendFailed(false);
     try {
-      const input = recommendationInput(new FormData(form), !skipAvatar, formLanguage);
       const status = await submitRecommendation(input, requestId, token);
       if (status === 404 || status === 410) {
         onInvitationUnavailable(status);
@@ -111,5 +120,14 @@ export function RecommendationForm({ formLanguage, token, onInvitationUnavailabl
         </button>}
         {sendFailed && <p role="alert">{translate('recommendations.sendError')}</p>}
       </div>
+      <dialog ref={submitDialog} className="review-submit-dialog" aria-labelledby="review-submit-title"
+        aria-describedby="review-submit-description" onClose={() => { pendingInput.current = null; }}>
+        <h2 id="review-submit-title">{translate('recommendations.confirmTitle')}</h2>
+        <p id="review-submit-description">{translate('recommendations.confirmDescription')}</p>
+        <div className="review-dialog-actions">
+          <button type="button" onClick={() => submitDialog.current.close()}>{translate('recommendations.cancel')}</button>
+          <button type="button" className="review-dialog-confirm" onClick={confirmSubmission}>{translate('recommendations.confirm')}</button>
+        </div>
+      </dialog>
     </form>;
 }

@@ -443,3 +443,42 @@
   }
 
 }
+
+.reviews-content .review-submit-dialog {
+  width: min(24rem, calc(100% - 2rem));
+  margin: auto;
+  padding: 1.5rem;
+  background: var(--review-input);
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  box-shadow: 0 1rem 3rem var(--shadow);
+}
+
+.review-submit-dialog::backdrop { background: rgb(4 14 31 / 65%); }
+
+.review-submit-dialog h2 { margin: 0; font-size: 1.4rem; }
+.review-submit-dialog p { margin: .6rem 0 1.25rem; }
+
+.review-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .65rem;
+}
+
+.review-dialog-actions button {
+  min-height: 2.75rem;
+  padding: .5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: transparent;
+  color: inherit;
+}
+
+.review-dialog-actions .review-dialog-confirm {
+  border-color: var(--review-accent);
+  background: var(--review-accent);
+  color: #101827;
+  font-weight: 700;
+}
