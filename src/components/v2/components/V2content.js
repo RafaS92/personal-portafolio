@@ -35,7 +35,8 @@ function V2content({ locale }) {
         <Skills />
         <Projects locale={locale} />
         <Resume />
-        <Testimonials />
+        {/* RV: UNCHECK THIS ONE WHEN YOU HAVE REVIEWS */}
+        {/* <Testimonials /> */}
         <ContactSection />
         <Chatbot
           locale={locale ? "en" : "es"}
