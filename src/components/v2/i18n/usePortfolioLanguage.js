@@ -22,37 +22,49 @@ export default function usePortfolioLanguage() {
 
   useEffect(() => {
     if (preference) return;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 1500);
+    let lastDetectedLanguage = 'en';
+    let activeRequest;
 
     async function detectLanguage() {
-      let detected = 'en';
+      activeRequest?.abort();
+      const controller = new AbortController();
+      activeRequest = controller;
+      const timer = setTimeout(() => controller.abort(), 10000);
       try {
         const response = await fetch('https://api.country.is/', {
           signal: controller.signal,
+          cache: 'no-store',
           credentials: 'omit',
           referrerPolicy: 'no-referrer',
         });
-        if (response.ok && spanishCountries.has((await response.json()).country)) {
-          detected = 'es';
+        if (!response.ok) return;
+        const { country } = await response.json();
+        const nextLanguage = spanishCountries.has(country) ? 'es' : 'en';
+        if (!controller.signal.aborted && nextLanguage !== lastDetectedLanguage) {
+          lastDetectedLanguage = nextLanguage;
+          setCountryLanguage(nextLanguage);
         }
       } catch {
-        // An unavailable lookup uses the English fallback.
+        // Keep the current language if the country lookup is unavailable.
       } finally {
         clearTimeout(timer);
-        if (!controller.signal.aborted) setCountryLanguage(detected);
       }
     }
 
     detectLanguage();
+    window.addEventListener('focus', detectLanguage);
+    window.addEventListener('online', detectLanguage);
     return () => {
-      controller.abort();
-      clearTimeout(timer);
+      activeRequest?.abort();
+      window.removeEventListener('focus', detectLanguage);
+      window.removeEventListener('online', detectLanguage);
     };
   }, [preference]);
 
   useEffect(() => {
-    document.documentElement.lang = language;
+    if (document.documentElement.lang !== language) {
+      document.documentElement.lang = language;
+    }
   }, [language]);
 
   function selectLanguage(nextLanguage) {

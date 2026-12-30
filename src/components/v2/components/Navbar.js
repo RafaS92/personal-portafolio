@@ -41,6 +41,7 @@ function LanguageSelector({ locale, onSelectLanguage }) {
               className={`language-option${isSelected ? " is-selected" : ""}`}
               aria-label={language.name}
               aria-pressed={isSelected}
+              disabled={isSelected}
               lang={language.code}
               onClick={() => onSelectLanguage(language.code)}
             >

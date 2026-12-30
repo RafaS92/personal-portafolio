@@ -38,6 +38,33 @@ describe("App", () => {
     expect(container.querySelectorAll(".archive-project")).toHaveLength(6);
   });
 
+  test("refreshes the country on return and preserves an explicit language choice", async () => {
+    const originalFetch = global.fetch;
+    let country = "US";
+    global.fetch = jest.fn(async () => ({ ok: true, json: async () => ({ country }) }));
+    try {
+      await act(async () => { ReactDOM.render(<App />, container); });
+      const english = container.querySelector('button[lang="en"]');
+      expect(english).toBeDisabled();
+      act(() => { english.click(); });
+      expect(window.localStorage.getItem("portfolio.language")).toBeNull();
+      country = "MX";
+      await act(async () => { window.dispatchEvent(new Event("focus")); });
+      expect(english).toBeEnabled();
+      expect(document.documentElement.lang).toBe("es");
+      country = "US";
+      await act(async () => { window.dispatchEvent(new Event("focus")); });
+      expect(document.documentElement.lang).toBe("en");
+      act(() => { container.querySelector('button[lang="es"]').click(); });
+      await act(async () => { window.dispatchEvent(new Event("online")); });
+      expect(document.documentElement.lang).toBe("es");
+      expect(global.fetch).toHaveBeenCalledTimes(3);
+    } finally {
+      global.fetch = originalFetch;
+      window.localStorage.removeItem("portfolio.language");
+    }
+  });
+
   test("renders the AI work page at /ai", () => {
     window.history.pushState({}, "", "/ai");
 
