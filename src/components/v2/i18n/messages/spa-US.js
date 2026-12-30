@@ -35,6 +35,7 @@ const spanishMessages = {
     "recommendations.avatar.multiple": "Sube una foto con un solo rostro.",
     "recommendations.avatar.unavailable": "No se pudo crear el avatar. Vuelve a subir la foto o elige un avatar de la galería.",
     "recommendations.avatar.cancel": "Cancelar generación",
+    "recommendations.sorry": "¡Lo siento!",
     "recommendations.thanks": "¡Gracias por compartir tu experiencia!",
     "recommendations.pendingAvatar": "Tu avatar aún se está creando. Puedes esperar y enviar tu recomendación cuando esté listo o enviarla ahora sin avatar.",
     "recommendations.wait": "Esperar el avatar",

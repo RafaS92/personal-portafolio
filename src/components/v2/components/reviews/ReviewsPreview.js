@@ -21,9 +21,6 @@ function ReviewsContent({ language, token }) {
     });
     return () => controller.abort();
   }, [token]);
-  const invitationMessages = {
-    0: 'checkInvite', 404: 'missingInvitation', 410: 'usedInvite',
-  };
   const title = formatMessage({ id: 'recommendations.documentTitle' });
   useEffect(() => {
     const previous = document.title;
@@ -31,16 +28,27 @@ function ReviewsContent({ language, token }) {
     return () => { document.title = previous; };
   }, [title]);
 
+  let content;
+  if (inviteStatus === 204) {
+    content = <RecommendationForm formLanguage={language} token={token} onInvitationUnavailable={setInviteStatus} />;
+  } else if (inviteStatus === 0 || inviteStatus === 404) {
+    content = <p role="status" className="invitation-status">
+      {inviteStatus === 0 && <span className="review-spinner" aria-hidden="true" />}
+      {formatMessage({ id: inviteStatus === 0 ? 'recommendations.checkInvite' : 'recommendations.missingInvitation' })}
+    </p>;
+  } else {
+    content = <section className="recommendation-form submission-confirmation" aria-live="polite">
+      <h2>{formatMessage({ id: 'recommendations.sorry' })}</h2>
+      <p className="invitation-status">{formatMessage({ id: inviteStatus === 410 ? 'recommendations.usedInvite' : 'recommendations.inviteUnavailable' })}</p>
+      <img className="confirmation-image" src="/images/sorry.png" alt="" width="1198" height="1313" />
+    </section>;
+  }
+
   return (
     <div lang={language} className={`reviews-content portfolio-theme portfolio-theme--${darkmode.darkTheme ? 'dark' : 'light'}`}>
       <main className="page-width invitation">
         <InvitationIntro />
-        {inviteStatus === 204
-          ? <RecommendationForm formLanguage={language} token={token} onInvitationUnavailable={setInviteStatus} />
-          : <p role="status" className="invitation-status">
-              {inviteStatus === 0 && <span className="review-spinner" aria-hidden="true" />}
-              {formatMessage({ id: 'recommendations.' + (invitationMessages[inviteStatus] || 'inviteUnavailable') })}
-            </p>}
+        {content}
       </main>
     </div>
   );

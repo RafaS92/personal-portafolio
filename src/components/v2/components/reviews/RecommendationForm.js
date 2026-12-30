@@ -57,6 +57,7 @@ export function RecommendationForm({ formLanguage, token, onInvitationUnavailabl
   if (submitted) return <section className="recommendation-form submission-confirmation">
       <h2 ref={confirmation} tabIndex={-1}>{translate('recommendations.thanks')}</h2>
       <p>{translate('recommendations.received')}</p>
+      <img className="confirmation-image" src="/images/thumps-up.png" alt="" width="1197" height="1314" />
     </section>;
   return <form className="recommendation-form" onSubmit={submit} noValidate>
       <fieldset>
