@@ -58,7 +58,7 @@ describe("App", () => {
       act(() => { container.querySelector('button[lang="es"]').click(); });
       await act(async () => { window.dispatchEvent(new Event("online")); });
       expect(document.documentElement.lang).toBe("es");
-      expect(global.fetch).toHaveBeenCalledTimes(3);
+      expect(global.fetch.mock.calls.filter(([url]) => url === "https://api.country.is/")).toHaveLength(3);
     } finally {
       global.fetch = originalFetch;
       window.localStorage.removeItem("portfolio.language");

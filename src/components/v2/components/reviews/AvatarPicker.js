@@ -24,7 +24,7 @@ async function resize(image, maxSide) {
   }
 }
 export function AvatarPicker({
-  onWorkingChange
+  onReadyChange, requiredFeedback, uploadButton
 }) {
   const { formatMessage } = useIntl();
   const [gallery, setGallery] = useState(false);
@@ -35,20 +35,13 @@ export function AvatarPicker({
   const chooseButton = useRef(null);
   const working = notice === 'working';
   useEffect(() => {
-    onWorkingChange(working);
-  }, [working, onWorkingChange]);
+    onReadyChange(Boolean(selected) && !working);
+  }, [selected, working, onReadyChange]);
   useEffect(() => () => current.current?.abort(), []);
   function stop() {
     current.current?.abort();
     current.current = null;
     setNotice('');
-  }
-  function basicAvatar(reason) {
-    setSelected({
-      kind: 'gallery',
-      value: 'women-03'
-    });
-    setNotice(reason);
   }
   async function generate(file) {
     stop();
@@ -58,7 +51,7 @@ export function AvatarPicker({
     setNotice('working');
     try {
       if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-        basicAvatar('invalid');
+        setNotice('invalid');
         return;
       }
       let photo;
@@ -66,7 +59,7 @@ export function AvatarPicker({
         const canvas = await resize(file, 1280);
         photo = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', .88));
       } catch {
-        if (!job.signal.aborted) basicAvatar('invalid');
+        if (!job.signal.aborted) setNotice('invalid');
         return;
       }
       if (!photo) throw new Error('Unable to prepare photo');
@@ -78,7 +71,7 @@ export function AvatarPicker({
       if (!response.ok) throw new Error('Avatar service unavailable');
       const result = await response.json();
       if (job.signal.aborted) return;
-      if (result.outcome === 'none') return basicAvatar('none');
+      if (result.outcome === 'none') return setNotice('none');
       if (result.outcome === 'multiple') return setNotice('multiple');
       if (result.outcome !== 'ready' || !result.image?.startsWith('data:image/png;base64,')) {
         throw new Error('Unexpected avatar result');
@@ -97,8 +90,9 @@ export function AvatarPicker({
       if (current.current === job) current.current = null;
     }
   }
+  const showRequired = requiredFeedback && !selected && !working;
   return <fieldset className="avatar-picker">
-      <legend>{translate('recommendations.avatar.label')}</legend>
+      <legend>{translate('recommendations.avatar.label')} <span className="required-mark" aria-hidden="true">*</span></legend>
       <p className="avatar-hint">{translate('recommendations.avatar.hint')}</p>
       <input type="hidden" name="avatarId" value={selected?.kind === 'gallery' ? selected.value : ''} />
       {selected?.kind === 'photo' && <input type="hidden" name="avatarImage" value={selected.value} />}
@@ -107,8 +101,8 @@ export function AvatarPicker({
             {working ? <div className="avatar-loading" aria-hidden="true"><span className="review-spinner" /></div> : selected && <img className="portrait" src={selected.kind === 'gallery' ? portraitUrl(selected.value) : selected.value} alt={formatMessage({ id: 'recommendations.avatar.selected' })} width="77" height="77" />}
           </div>}
         <div className="avatar-controls">
+          <button ref={uploadButton} aria-describedby={showRequired ? 'avatar-error' : undefined} type="button" onClick={() => fileInput.current?.click()}>{translate('recommendations.avatar.upload')}</button>
           <button ref={chooseButton} type="button" aria-expanded={gallery} onClick={() => setGallery(!gallery)}>{translate('recommendations.avatar.choose')}</button>
-          <button type="button" onClick={() => fileInput.current?.click()}>{translate('recommendations.avatar.upload')}</button>
           {selected?.kind === 'photo' && !working && <a className="avatar-download" href={selected.original} download="avatar.png">
               {translate('recommendations.avatar.download')}
             </a>}
@@ -123,6 +117,7 @@ export function AvatarPicker({
           )}
         </div>
       </div>
+      {showRequired && <p id="avatar-error" className="field-error" role="alert">{translate('recommendations.avatar.required')}</p>}
       <p className="avatar-status" role="status">{notice && translate(`recommendations.avatar.${notice}`)}</p>
       <input hidden type="file" accept="image/jpeg,image/png,image/webp" ref={fileInput} onChange={event => {
       const next = event.currentTarget.files?.[0];
