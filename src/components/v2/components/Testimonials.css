@@ -19,6 +19,7 @@
 }
 
 .testimonials__header { text-align: center; margin-bottom: clamp(1.5rem, 3vw, 2.75rem); }
+.testimonials__header > small { font-size: 1.2rem; }
 .Twrapper .testimonials__header h1 { margin-bottom: .4rem; }
 .testimonials small { display: block; color: var(--muted); }
 .testimonials__track {
@@ -64,7 +65,8 @@
 }
 .testimonials__byline, .testimonials__author { display: flex; align-items: center; gap: .75rem; }
 .testimonials__word-label { font-size: .65rem; line-height: 1.4; letter-spacing: .07em; margin-bottom: .15rem; }
-.testimonials__word { color: var(--accent); overflow-wrap: anywhere; }
+.testimonials__word { color: #ff548f; overflow-wrap: anywhere; }
+.portfolio-theme--light .testimonials__word { color: #a4003b; }
 .testimonials__author { margin-bottom: 1rem; }
 .testimonials__author img { width: 56px; height: 56px; border-radius: 50%; }
 .testimonials__author h3 { margin: 0; }
@@ -83,12 +85,14 @@
 .testimonials figcaption { margin-top: auto; }
 .testimonials figcaption img { width: 44px; height: 44px; border-radius: 50%; }
 .testimonials__controls { display: flex; justify-content: center; gap: .75rem; margin-top: 1.5rem; }
-.testimonials__controls button {
-  width: 48px; height: 44px; border-radius: .75rem;
-  background: var(--surface); border: 1px solid var(--border);
-  color: inherit; font-size: 1.5rem; line-height: 1;
+.testimonials__controls .hero-button {
+  width: 48px; min-width: 0; height: 44px; padding: 0;
+  font-size: 1.5rem; letter-spacing: 0;
 }
-.testimonials__controls button:last-child { background: var(--accent); color: var(--section-bg); }
+.testimonials button.hero-button:is(:hover, :active) {
+  transform: none;
+  box-shadow: none;
+}
 .testimonials :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 900px) {
   .testimonials figure { flex-basis: calc((93% - 2 * var(--gap)) / 2); }
@@ -97,17 +101,15 @@
   .testimonials figure { flex-basis: calc(93% - var(--gap)); }
 }
 
-.testimonials__read {
-  display: block;
-  margin: 0 0 .5rem;
-  color: var(--accent);
-  font: inherit;
-  text-align: start;
-  font-size: .875rem;
-  text-decoration: none;
-  text-underline-offset: .2em;
+.testimonials .testimonials__action {
+  text-transform: capitalize;
+  min-width: 0;
+  width: fit-content;
+  padding: .35rem .65rem;
+  gap: .3rem;
+  letter-spacing: .04em;
+  font-size: .72rem;
 }
-.testimonials__read:hover { text-decoration: underline; }
 .testimonials__dialog {
   margin: auto;
   width: min(36rem, calc(100% - 2rem));
@@ -121,9 +123,9 @@
 .testimonials__dialog::backdrop { background: rgb(0 0 0 / 65%); }
 .testimonials blockquote { overflow-wrap: anywhere; }
 .testimonials__dialog blockquote { margin-top: 1.5rem; white-space: pre-wrap; }
-.testimonials__dialog button {
-  border-radius: .6rem;
-  padding: .55rem 1rem;
-  background: var(--accent);
-  color: var(--section-bg);
+.testimonials figcaption .testimonials__action { margin-bottom: .5rem; }
+.testimonials__dialog .testimonials__action {
+  min-height: 44px;
+  padding: .65rem 1.25rem;
+  font-size: 1rem;
 }

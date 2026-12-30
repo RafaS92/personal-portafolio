@@ -162,7 +162,7 @@ export default function Testimonials() {
     <section className="testimonials" aria-labelledby="testimonials-heading" onTouchStart={stop}>
       <header className="testimonials__header">
         <h1 id="testimonials-heading">{formatMessage({ id: "testimonials.heading" })}</h1>
-        <small>{formatMessage({ id: "testimonials.sample" })}</small>
+        <small>{formatMessage({ id: "testimonials.intro" })}</small>
       </header>
       <div className="testimonials__track" ref={track} tabIndex={0}
         role="group" aria-labelledby="testimonials-heading">
@@ -179,7 +179,7 @@ export default function Testimonials() {
               {preview && <blockquote>“{preview}”</blockquote>}
               <figcaption>
                 {preview !== quote && (
-                  <button type="button" className="testimonials__read" tabIndex={duplicate ? -1 : 0}
+                  <button type="button" className="hero-button hero-button-chat testimonials__action" tabIndex={duplicate ? -1 : 0}
                     aria-haspopup="dialog" onClick={() => setReading(item)}>
                     {formatMessage({ id: "testimonials.read" })} <span aria-hidden="true">→</span>
                   </button>
@@ -194,8 +194,8 @@ export default function Testimonials() {
         }))}
       </div>
       <div className="testimonials__controls">
-        <button type="button" onClick={() => move(-1)} aria-label={formatMessage({ id: "testimonials.previous" })}>←</button>
-        <button type="button" onClick={() => move(1)} aria-label={formatMessage({ id: "testimonials.next" })}>→</button>
+        <button type="button" className="hero-button hero-button-chat" onClick={() => move(-1)} aria-label={formatMessage({ id: "testimonials.previous" })}>←</button>
+        <button type="button" className="hero-button hero-button-chat" onClick={() => move(1)} aria-label={formatMessage({ id: "testimonials.next" })}>→</button>
       </div>
       <dialog ref={dialog} className="testimonials__dialog" aria-labelledby="testimonial-author"
         onClose={() => setReading(null)}>
@@ -210,7 +210,7 @@ export default function Testimonials() {
           <small className="testimonials__word-label">{formatMessage({ id: "testimonials.inOneWord" })}</small>
           <strong className="testimonials__word">{reading.oneWord[language]}</strong>
           <blockquote>{reading[language][1]}</blockquote>
-          <button type="button" onClick={() => dialog.current.close()}>
+          <button type="button" className="hero-button hero-button-chat testimonials__action" onClick={() => dialog.current.close()}>
             {formatMessage({ id: "testimonials.close" })}
           </button>
         </>}

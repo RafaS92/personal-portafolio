@@ -4,7 +4,7 @@ const spanishMessages = {
   [LOCALES.SPANISH]: {
     "testimonials.inOneWord": "EN UNA PALABRA",
     "testimonials.heading": "Testimonios",
-    "testimonials.sample": "Testimonios de ejemplo",
+    "testimonials.intro": "Conoce a las personas con las que he desarrollado software y descubre cómo fue para ellas tenerme en su equipo.",
     "testimonials.read": "Leer el testimonio completo",
     "testimonials.close": "Cerrar",
     "testimonials.previous": "Testimonio anterior",

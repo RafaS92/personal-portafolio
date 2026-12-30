@@ -5,7 +5,7 @@ export default {
   [LOCALES.ENGLISH]: {
     "testimonials.inOneWord": "IN ONE WORD",
     "testimonials.heading": "Testimonials",
-    "testimonials.sample": "Sample testimonials",
+    "testimonials.intro": "Meet the people I’ve built software with, and hear what it was like to have me on their team.",
     "testimonials.read": "Read full testimonial",
     "testimonials.close": "Close",
     "testimonials.previous": "Previous testimonial",
