@@ -31,15 +31,19 @@ function ReviewsContent({ language, token }) {
   let content;
   if (inviteStatus === 204) {
     content = <RecommendationForm formLanguage={language} token={token} onInvitationUnavailable={setInviteStatus} />;
-  } else if (inviteStatus === 0 || inviteStatus === 404) {
+  } else if (inviteStatus === 0) {
     content = <p role="status" className="invitation-status">
-      {inviteStatus === 0 && <span className="review-spinner" aria-hidden="true" />}
-      {formatMessage({ id: inviteStatus === 0 ? 'recommendations.checkInvite' : 'recommendations.missingInvitation' })}
+      <span className="review-spinner" aria-hidden="true" />
+      {formatMessage({ id: 'recommendations.checkInvite' })}
     </p>;
   } else {
+    const messageId = {
+      404: 'recommendations.missingInvitation',
+      410: 'recommendations.usedInvite',
+    }[inviteStatus] || 'recommendations.inviteUnavailable';
     content = <section className="recommendation-form submission-confirmation" aria-live="polite">
       <h2>{formatMessage({ id: 'recommendations.sorry' })}</h2>
-      <p className="invitation-status">{formatMessage({ id: inviteStatus === 410 ? 'recommendations.usedInvite' : 'recommendations.inviteUnavailable' })}</p>
+      <p className="invitation-status">{formatMessage({ id: messageId })}</p>
       <img className="confirmation-image" src="/images/sorry.png" alt="" width="1198" height="1313" />
     </section>;
   }
